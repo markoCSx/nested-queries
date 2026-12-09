@@ -14,7 +14,7 @@ select OrderID, ShipName, ShipAddress
 from orders
 where ShipVia = (select ShipperID
                  from shippers
-                 where CompanyName = 'Federal Shipping');
+                 where CompanyName like '%Federal Shipping%');
 
 /* 3. What are the order ids of the orders that ordered "Sasquatch Ale"? HINT: Find
 the product id of "Sasquatch Ale" in a subquery and then use that value to find
@@ -26,7 +26,7 @@ select OrderID
 from `order details`
 where ProductID = (select ProductID
                    from products
-                   where ProductName = 'Sasquatch Ale');
+                   where ProductName like '%Sasquatch Ale%');
 
 /* 4. What is the name of the employee that sold order 10266? */
 
